@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Admin | The Igoe Score</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/blog.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ============================================================
+       LOGIN SCREEN
+  ============================================================ -->
+  <div id="loginScreen" class="admin-login-screen">
+    <div class="admin-login-card">
+      <img src="images/logo-transparent.png" alt="The Igoe Score" class="admin-login-logo" />
+      <h2>Blog Admin</h2>
+      <p>Enter your admin password to continue.</p>
+      <form id="loginForm">
+        <div class="admin-field">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" placeholder="Admin password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary admin-login-btn">
+          <i class="fas fa-lock"></i> Sign In
+        </button>
+        <p class="admin-login-error hidden" id="loginError">Incorrect password. Please try again.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ADMIN DASHBOARD (hidden until login)
+  ============================================================ -->
+  <div id="adminDashboard" class="hidden">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <img src="images/logo-transparent.png" alt="The Igoe Score" />
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" data-view="posts"><i class="fas fa-list"></i> All Posts</button>
+        <button class="admin-nav-item" data-view="new"><i class="fas fa-plus-circle"></i> New Post</button>
+      </nav>
+      <button class="admin-logout-btn" id="adminLogout"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+    </aside>
+
+    <!-- Main area -->
+    <main class="admin-main">
+
+      <!-- Header bar -->
+      <div class="admin-topbar">
+        <h1 id="adminViewTitle">All Posts</h1>
+        <div class="admin-topbar-actions">
+          <a href="blog.html" target="_blank" class="admin-view-site"><i class="fas fa-external-link-alt"></i> View Blog</a>
+        </div>
+      </div>
+
+      <!-- Posts list view -->
+      <section id="viewPosts" class="admin-view">
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="postsTable">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="postsTableBody">
+              <tr><td colspan="6" class="admin-loading"><i class="fas fa-spinner fa-spin"></i> Loading posts…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- New / Edit post view -->
+      <section id="viewNew" class="admin-view hidden">
+        <form id="postForm" class="admin-post-form" novalidate>
+          <input type="hidden" id="editId" />
+
+          <div class="admin-form-grid">
+
+            <!-- Left column -->
+            <div class="admin-form-col">
+
+              <div class="admin-field">
+                <label for="fTitle">Post Title <span class="req">*</span></label>
+                <input type="text" id="fTitle" placeholder="e.g. Igoe Score Review: Superior Marketing…" required />
+              </div>
+
+              <div class="admin-field">
+                <label for="fSlug">URL Slug <span class="req">*</span></label>
+                <div class="admin-slug-row">
+                  <input type="text" id="fSlug" placeholder="auto-generated-from-title" required />
+                  <button type="button" id="genSlug" class="admin-small-btn"><i class="fas fa-magic"></i></button>
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <label for="fExcerpt">Excerpt / Summary <span class="req">*</span></label>
+                <textarea id="fExcerpt" rows="3" placeholder="Short description shown on blog listing page…" required></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label for="fContent">Full Article Content (HTML) <span class="req">*</span></label>
+                <textarea id="fContent" rows="24" class="admin-content-area" placeholder="Paste full HTML article content here…" required></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label for="fTags">Tags (comma-separated)</label>
+                <input type="text" id="fTags" placeholder="#IgoeScore, #FunctionalMedicine, #DirectMailMarketing" />
+              </div>
+
+            </div>
+
+            <!-- Right column -->
+            <div class="admin-form-col admin-form-col-sm">
+
+              <div class="admin-field">
+                <label for="fCategory">Category <span class="req">*</span></label>
+                <select id="fCategory" required>
+                  <option value="">— Select —</option>
+                  <option value="Review">Review</option>
+                  <option value="Strategy">Strategy</option>
+                  <option value="Education">Education</option>
+                  <option value="News">News</option>
+                </select>
+              </div>
+
+              <div class="admin-field">
+                <label for="fScore">Igoe Score (1–10)</label>
+                <input type="number" id="fScore" min="1" max="10" step="0.1" placeholder="e.g. 9.4" />
+              </div>
+
+              <div class="admin-field">
+                <label for="fTier">Score Tier</label>
+                <select id="fTier">
+                  <option value="">— None —</option>
+                  <option value="Igoe Approved">Igoe Approved</option>
+                  <option value="Igoe Caution">Igoe Caution</option>
+                  <option value="Igoe Avoid">Igoe Avoid</option>
+                </select>
+              </div>
+
+              <div class="admin-field">
+                <label for="fFeaturedImage">Featured Image Path</label>
+                <input type="text" id="fFeaturedImage" placeholder="images/review-xyz.jpg" />
+              </div>
+
+              <div class="admin-field">
+                <label for="fBadgeImage">Badge Image Path</label>
+                <select id="fBadgeImage">
+                  <option value="">— None —</option>
+                  <option value="images/badge-approved.png">Igoe Approved (green)</option>
+                  <option value="images/badge-caution.png">Igoe Caution (yellow)</option>
+                  <option value="images/badge-avoid.png">Igoe Avoid (red)</option>
+                </select>
+              </div>
+
+              <div class="admin-field">
+                <label for="fAuthor">Author</label>
+                <input type="text" id="fAuthor" value="Jeff Igoe" />
+              </div>
+
+              <div class="admin-field">
+                <label for="fPublishDate">Publish Date</label>
+                <input type="datetime-local" id="fPublishDate" />
+              </div>
+
+              <div class="admin-field admin-check-field">
+                <label>
+                  <input type="checkbox" id="fPublished" checked />
+                  Published (visible on blog)
+                </label>
+              </div>
+
+              <!-- Preview tile -->
+              <div class="admin-preview-card" id="adminPreviewCard">
+                <div class="admin-preview-img" id="previewImg" style="background-image:url('images/review-superior-marketing.jpg')"></div>
+                <div class="admin-preview-body">
+                  <div class="admin-preview-cat" id="previewCat">Review</div>
+                  <div class="admin-preview-title" id="previewTitle">Post title preview…</div>
+                  <div class="admin-preview-score" id="previewScore"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="admin-form-actions">
+            <button type="button" class="admin-cancel-btn" id="cancelEdit">Cancel</button>
+            <button type="submit" class="btn-primary admin-save-btn" id="savePostBtn">
+              <i class="fas fa-save"></i> Save Post
+            </button>
+          </div>
+          <p class="admin-save-msg hidden" id="saveMsg"></p>
+
+        </form>
+      </section>
+
+    </main>
+  </div><!-- /adminDashboard -->
+
+  <!-- Confirm delete modal -->
+  <div class="admin-modal hidden" id="deleteModal">
+    <div class="admin-modal-box">
+      <h3><i class="fas fa-trash-alt"></i> Delete Post</h3>
+      <p>Are you sure you want to permanently delete this post? This cannot be undone.</p>
+      <div class="admin-modal-actions">
+        <button class="admin-cancel-btn" id="deleteCancel">Cancel</button>
+        <button class="btn-danger" id="deleteConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

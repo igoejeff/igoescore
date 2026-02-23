@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & Reviews | The Igoe Score — Functional Medicine Vendor Ratings</title>
+  <meta name="description" content="In-depth reviews, weighted ratings, and practice growth strategies for functional medicine practitioners. Every vendor vetted by Jeff Igoe and his 300+ doctor network." />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www.igoescore.com/blog.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Igoe Score" />
+  <meta property="og:title" content="Blog & Reviews | The Igoe Score — Functional Medicine Vendor Ratings" />
+  <meta property="og:description" content="In-depth reviews, weighted ratings, and practice growth strategies for functional medicine practitioners. Every vendor vetted by Jeff Igoe." />
+  <meta property="og:url" content="https://www.igoescore.com/blog.html" />
+  <meta property="og:image" content="https://www.igoescore.com/images/jeff-podcast-studio.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog & Reviews | The Igoe Score" />
+  <meta name="twitter:description" content="Honest, weighted reviews of the products and vendors shaping functional medicine." />
+  <meta name="twitter:image" content="https://www.igoescore.com/images/jeff-podcast-studio.jpg" />
+
+  <!-- Additional SEO -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Jeff Igoe" />
+  <meta name="keywords" content="functional medicine reviews, vendor ratings, supplement reviews, medical product reviews, igoe score blog, jeff igoe reviews, functional medicine blog" />
+
+  <!-- JSON-LD Blog Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://www.igoescore.com/blog.html",
+    "name": "The Igoe Score Blog",
+    "description": "In-depth reviews and ratings of functional medicine products, vendors, and services.",
+    "url": "https://www.igoescore.com/blog.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Igoe Score",
+      "url": "https://www.igoescore.com",
+      "logo": "https://www.igoescore.com/images/logo-transparent.png"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jeff Igoe",
+      "url": "https://www.jeffigoe.com"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.igoescore.com" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.igoescore.com/blog.html" }
+      ]
+    }
+  }
+  </script>
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+  <link rel="apple-touch-icon" href="images/favicon-512.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#C9A84C" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/blog.css?v=6" />
+  <style>
+    /* ── BLOG PAGE STYLES ── */
+    .blog-hero {
+      position: relative;
+      padding: 140px 0 70px;
+      background: #0a0a0a;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .blog-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .blog-hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold, #C9A84C);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .blog-hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #fff;
+      margin: 0 0 16px;
+      line-height: 1.15;
+    }
+    .blog-hero-title span { color: #C9A84C; }
+    .blog-hero-sub {
+      color: rgba(255,255,255,0.6);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+    .blog-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+    .blog-badges img {
+      width: 54px;
+      height: auto;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+      transition: transform 0.2s;
+    }
+    .blog-badges img:hover { transform: scale(1.12); }
+
+    /* ── Filter bar ── */
+    .blog-filter-bar {
+      background: #111;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 14px 0;
+      position: sticky;
+      top: 68px;
+      z-index: 80;
+    }
+    .blog-filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: rgba(255,255,255,0.65);
+      border-radius: 50px;
+      padding: 7px 20px;
+      font-size: 0.84rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #C9A84C;
+      border-color: #C9A84C;
+      color: #000;
+      font-weight: 700;
+    }
+    .blog-search-wrap {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50px;
+      padding: 7px 16px;
+    }
+    .blog-search-wrap i { color: rgba(201,168,76,0.6); }
+    .blog-search-wrap input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 0.88rem;
+      width: 180px;
+      font-family: 'Inter', sans-serif;
+    }
+    .blog-search-wrap input::placeholder { color: rgba(255,255,255,0.3); }
+
+    /* ── Main content ── */
+    .blog-main {
+      background: #0a0a0a;
+      padding: 60px 0 80px;
+    }
+    .blog-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── Featured card ── */
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #111;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 56px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .featured-card:hover {
+      border-color: rgba(201,168,76,0.6);
+      box-shadow: 0 12px 50px rgba(201,168,76,0.1);
+    }
+    .featured-img-wrap {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+    }
+    .featured-img-wrap img.main-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.6s ease;
+    }
+    .featured-card:hover .featured-img-wrap img.main-img { transform: scale(1.04); }
+    .featured-badge {
+      position: absolute;
+      bottom: 16px; left: 16px;
+      width: 80px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+      z-index: 2;
+    }
+    .featured-body {
+      padding: 42px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .featured-tag i { margin-right: 5px; }
+    .featured-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .featured-title a { color: inherit; text-decoration: none; }
+    .featured-title a:hover { color: #C9A84C; }
+    .featured-excerpt {
+      color: rgba(255,255,255,0.62);
+      font-size: 0.95rem;
+      line-height: 1.72;
+      margin-bottom: 20px;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .score-approved { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+    .score-caution  { background: rgba(234,179,8,0.12);  color: #eab308; border: 1px solid rgba(234,179,8,0.3); }
+    .score-avoid    { background: rgba(239,68,68,0.12);  color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+    .featured-meta {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 24px;
+    }
+    .featured-meta span { margin-right: 14px; }
+    .featured-meta i { margin-right: 4px; color: rgba(201,168,76,0.55); }
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #C9A84C, #E2C97E);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+      width: fit-content;
+    }
+    .read-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+
+    /* ── Posts grid ── */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .post-card {
+      background: #111;
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .post-card:hover {
+      border-color: rgba(201,168,76,0.5);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.1);
+      transform: translateY(-4px);
+    }
+    .post-card-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .post-card-img img.main-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .post-card:hover .post-card-img img.main-img { transform: scale(1.06); }
+    .post-card-badge {
+      position: absolute;
+      bottom: 10px; left: 10px;
+      width: 52px;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+      z-index: 2;
+    }
+    .post-card-body {
+      padding: 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .post-card-cat {
+      font-size: 0.71rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .post-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .post-card-title a { color: inherit; text-decoration: none; }
+    .post-card-title a:hover { color: #C9A84C; }
+    .post-card-excerpt {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .post-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+    .post-card-date { font-size: 0.78rem; color: rgba(255,255,255,0.32); }
+    .post-card-date i { margin-right: 4px; color: rgba(201,168,76,0.5); }
+    .post-card-score {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 50px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-img-wrap { min-height: 240px; }
+      .featured-body { padding: 28px; }
+      .posts-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 580px) {
+      .posts-grid { grid-template-columns: 1fr; }
+      .blog-filter-inner { gap: 7px; }
+      .blog-search-wrap { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-transparent.png" alt="The Igoe Score" />
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#what-is-it">What Is It</a></li>
+        <li><a href="index.html#why-it-exists">Why It Exists</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#who-its-for">Who It's For</a></li>
+        <li><a href="index.html#about">About Jeff</a></li>
+        <li><a href="blog.html" style="color:#C9A84C;">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Get Access</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- BLOG HERO -->
+  <header class="blog-hero">
+    <div class="blog-hero-label"><i class="fas fa-star"></i> Insights &amp; Reviews</div>
+    <h1 class="blog-hero-title">The Igoe Score <span>Blog</span></h1>
+    <p class="blog-hero-sub">Unbiased product reviews, scoring breakdowns, and practice growth strategies — vetted by Jeff Igoe.</p>
+    <div class="blog-badges">
+      <img src="images/badge-approved.png" alt="Igoe Approved" />
+      <img src="images/badge-caution.png"  alt="Igoe Caution" />
+      <img src="images/badge-avoid.png"    alt="Igoe Avoid" />
+    </div>
+  </header>
+
+  <!-- FILTER BAR -->
+  <div class="blog-filter-bar">
+    <div class="blog-filter-inner">
+      <button class="filter-btn active" data-filter="all">All Posts</button>
+      <button class="filter-btn" data-filter="Review">Reviews</button>
+      <button class="filter-btn" data-filter="Strategy">Strategy</button>
+      <button class="filter-btn" data-filter="Education">Education</button>
+      <div class="blog-search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="blogSearch" placeholder="Search posts…" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="blog-main">
+    <div class="blog-container">
+
+      <!-- ══════════════════════════════════════
+           FEATURED POST — Doctors Supplement Store (newest)
+      ══════════════════════════════════════ -->
+      <div class="featured-card">
+        <div class="featured-img-wrap">
+          <img src="images/review-doctors-supplement-store.jpg" alt="Doctors Supplement Store — Igoe Score Review 9.2 Approved" class="main-img" loading="lazy" />
+
+        </div>
+        <div class="featured-body">
+          <div class="featured-tag"><i class="fas fa-star"></i> Featured Review</div>
+          <h2 class="featured-title">
+            <a href="post.html?slug=doctors-supplement-store-review-personal-service">
+              Igoe Score Review: The Doctors Supplement Store — Personal Service That Big-Box Competitors Can't Match
+            </a>
+          </h2>
+          <p class="featured-excerpt">DSS offers free personalized dispensaries for licensed providers with "Uncommonly Good" service — a U.S.-based team that knows your patients by name. The kind of personal, reliable support that Fullscript and the big-box players simply can't replicate.</p>
+          <div class="score-pill score-approved">
+            <i class="fas fa-check-circle"></i> 9.2 — Igoe Approved
+          </div>
+          <div class="featured-meta">
+            <span><i class="fas fa-user"></i> Jeff Igoe</span>
+            <span><i class="fas fa-calendar"></i> February 19, 2026</span>
+            <span><i class="fas fa-tag"></i> Review</span>
+          </div>
+          <a href="post.html?slug=doctors-supplement-store-review-personal-service" class="read-btn">
+            Read Full Review <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           POSTS GRID — 3 other reviews
+      ══════════════════════════════════════ -->
+      <div class="posts-grid" id="postsGrid">
+
+        <!-- HRV Wave -->
+        <article class="post-card" data-category="Review">
+          <div class="post-card-img">
+            <img src="images/review-hrv-wave.jpg" alt="HRV Wave Offer Wellness — Igoe Score Review 9.1 Approved" class="main-img" loading="lazy" />
+
+          </div>
+          <div class="post-card-body">
+            <div class="post-card-cat">Review</div>
+            <h3 class="post-card-title">
+              <a href="post.html?slug=hrv-wave-offer-wellness-functional-medicine-review">
+                Igoe Score Review: HRV Wave (Offer Wellness) — The Perfect Tip-of-the-Spear Tool for Functional Medicine Clinics
+              </a>
+            </h3>
+            <p class="post-card-excerpt">A true "tip-of-the-spear" device that opens upsell conversations and keeps patients engaged — without external marketing spend.</p>
+            <div class="post-card-footer">
+              <span class="post-card-date"><i class="fas fa-calendar"></i> Feb 19, 2026</span>
+              <span class="post-card-score score-approved">9.1 Igoe Approved</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Intefusion LLC -->
+        <article class="post-card" data-category="Review">
+          <div class="post-card-img">
+            <img src="images/review-intefusion.jpg" alt="Intefusion LLC Revenue Cycle Management — Igoe Score Review 9.5 Approved" class="main-img" loading="lazy" />
+
+          </div>
+          <div class="post-card-body">
+            <div class="post-card-cat">Review</div>
+            <h3 class="post-card-title">
+              <a href="post.html?slug=intefusion-llc-healthcare-revenue-cycle-management-review">
+                Igoe Score Review: Intefusion LLC — The Unsung Heroes of Healthcare Revenue Cycle Management
+              </a>
+            </h3>
+            <p class="post-card-excerpt">Brad and Julie Bolter guarantee 20%+ reimbursement growth and embed directly in your practice. A perfect 10.0 for Compliance &amp; Billing.</p>
+            <div class="post-card-footer">
+              <span class="post-card-date"><i class="fas fa-calendar"></i> Feb 19, 2026</span>
+              <span class="post-card-score score-approved">9.5 Igoe Approved</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Superior Marketing -->
+        <article class="post-card" data-category="Review">
+          <div class="post-card-img">
+            <img src="images/review-superior-marketing.jpg" alt="Superior Marketing Direct Mail Postcards — Igoe Score Review 9.4 Approved" class="main-img" loading="lazy" />
+
+          </div>
+          <div class="post-card-body">
+            <div class="post-card-cat">Review</div>
+            <h3 class="post-card-title">
+              <a href="post.html?slug=superior-marketing-direct-mail-postcards-functional-medicine">
+                Igoe Score Review: Superior Marketing — Why Direct Mail Postcards Still Crush for Filling Functional Medicine Seminars
+              </a>
+            </h3>
+            <p class="post-card-excerpt">In an era dominated by social media ads and email funnels, one old-school tactic quietly keeps filling seminar rooms across the country.</p>
+            <div class="post-card-footer">
+              <span class="post-card-date"><i class="fas fa-calendar"></i> Feb 19, 2026</span>
+              <span class="post-card-score score-approved">9.4 Igoe Approved</span>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /posts-grid -->
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="footer-logo">
+          <img src="images/logo-transparent.png" alt="The Igoe Score" />
+        </div>
+        <p>No Hype. Real Reviews. Vetting the Functional Health Space So You Don't Have To.</p>
+        <div class="footer-features">
+          <span><i class="fas fa-check-circle gold-text"></i> Real Reviews</span>
+          <span><i class="fas fa-shield-alt gold-text"></i> Expert Vetted</span>
+          <span><i class="fas fa-map-marked-alt gold-text"></i> All 50 States</span>
+        </div>
+      </div>
+      <div class="footer-col footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html#what-is-it">What Is It</a></li>
+          <li><a href="index.html#why-it-exists">Why It Exists</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#categories">Categories</a></li>
+          <li><a href="index.html#who-its-for">Who It's For</a></li>
+          <li><a href="index.html#about">About Jeff</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.jeffigoe.com" target="_blank" rel="noopener">JeffIgoe.com</a></li>
+          <li><a href="mailto:info@igoscore.com">info@igoscore.com</a></li>
+          <li><a href="index.html#contact">Get Access</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 The Igoe Score. All rights reserved. | <a href="https://www.jeffigoe.com" target="_blank" rel="noopener">JeffIgoe.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+    // Mobile hamburger
+    var ham = document.getElementById('hamburger');
+    var navLinks = document.getElementById('nav-links');
+    if (ham && navLinks) {
+      ham.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+    }
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.dataset.filter;
+        document.querySelectorAll('#postsGrid .post-card').forEach(function(card) {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Search
+    var searchInput = document.getElementById('blogSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', function() {
+        var q = this.value.trim().toLowerCase();
+        document.querySelectorAll('#postsGrid .post-card').forEach(function(card) {
+          var text = card.innerText.toLowerCase();
+          card.style.display = (!q || text.includes(q)) ? '' : 'none';
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

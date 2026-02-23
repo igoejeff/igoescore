@@ -1,0 +1,17 @@
+{
+  "name": "The Igoe Score",
+  "short_name": "Igoe Score",
+  "description": "Trusted ratings for functional medicine products and services. No Hype. Real Reviews.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0a0a",
+  "theme_color": "#C9A84C",
+  "icons": [
+    {
+      "src": "images/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

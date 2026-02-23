@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Review | The Igoe Score</title>
+  <meta name="description" id="pageDesc" content="An Igoe Score review — honest, weighted ratings for functional medicine products and services." />
+
+  <!-- Canonical (updated dynamically) -->
+  <link rel="canonical" id="pageCanonical" href="https://www.igoescore.com/post.html" />
+
+  <!-- Open Graph (updated dynamically) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Igoe Score" />
+  <meta property="og:title" id="ogTitle" content="Review | The Igoe Score" />
+  <meta property="og:description" id="ogDesc" content="An Igoe Score review — honest, weighted ratings for functional medicine products and services." />
+  <meta property="og:url" id="ogUrl" content="https://www.igoescore.com/post.html" />
+  <meta property="og:image" id="ogImage" content="https://www.igoescore.com/images/jeff-podcast-studio.jpg" />
+  <meta property="article:author" content="Jeff Igoe" />
+  <meta property="article:publisher" content="https://www.igoescore.com" />
+
+  <!-- Twitter Card (updated dynamically) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twTitle" content="Review | The Igoe Score" />
+  <meta name="twitter:description" id="twDesc" content="An Igoe Score review — honest, weighted ratings for functional medicine products and services." />
+  <meta name="twitter:image" id="twImage" content="https://www.igoescore.com/images/jeff-podcast-studio.jpg" />
+
+  <!-- Additional SEO -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Jeff Igoe" />
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+  <link rel="apple-touch-icon" href="images/favicon-512.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#C9A84C" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/blog.css?v=6" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-transparent.png" alt="The Igoe Score" />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#what-is-it">What Is It</a></li>
+        <li><a href="index.html#why-it-exists">Why It Exists</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#who-its-for">Who It's For</a></li>
+        <li><a href="index.html#about-jeff">About Jeff</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#get-access" class="nav-cta-btn">Get Access</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       POST HERO
+  ============================================================ -->
+  <header class="post-hero" id="postHero">
+    <div class="post-hero-overlay"></div>
+    <div class="container post-hero-content">
+      <div class="post-breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="blog.html">Blog</a>
+        <span>/</span>
+        <span id="breadcrumbCat">Review</span>
+      </div>
+      <div class="post-category-badge" id="postCatBadge">Review</div>
+      <h1 class="post-hero-title" id="postTitle">Loading…</h1>
+      <div class="post-meta" id="postMeta"></div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       POST LAYOUT
+  ============================================================ -->
+  <div class="post-layout section section-dark">
+    <div class="container post-container">
+
+      <!-- Main content -->
+      <article class="post-article" id="postArticle">
+
+        <!-- Score badge strip -->
+        <div class="post-score-strip" id="postScoreStrip"></div>
+
+        <!-- Featured image -->
+        <div class="post-featured-img-wrap" id="postFeaturedImg"></div>
+
+        <!-- Content -->
+        <div class="post-body" id="postBody">
+          <div class="post-loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading article…</p>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="post-tags" id="postTags"></div>
+
+        <!-- Share -->
+        <div class="post-share">
+          <span>Share this review:</span>
+          <a href="#" class="share-btn" id="shareTwitter" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="share-btn" id="shareLinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+          <button class="share-btn" id="shareCopy"><i class="fas fa-link"></i></button>
+        </div>
+
+        <!-- CTA box -->
+        <div class="post-cta-box">
+          <div class="post-cta-score-badge" id="postCtaBadge">
+            <span class="post-cta-score-num">9.4</span>
+            <span class="post-cta-score-label">Igoe Approved</span>
+          </div>
+          <div>
+            <h3>Want Scores Like This for Every Vendor You Use?</h3>
+            <p>Get full access to The Igoe Score — the only independent, weighted rating system built exclusively for functional medicine practitioners.</p>
+            <a href="index.html#get-access" class="btn-primary">Get Access Today</a>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="post-sidebar">
+
+        <!-- Score card -->
+        <div class="sidebar-score-card" id="sidebarScoreCard"></div>
+
+        <!-- About Jeff -->
+        <div class="sidebar-widget sidebar-jeff">
+          <img src="images/jeff-igoe-about.jpg" alt="Jeff Igoe" />
+          <h4>About the Reviewer</h4>
+          <p><strong>Jeff Igoe</strong> — 20+ years scaling functional medicine practices, $270M+ in documented revenue, 300+ doctor network, 18 clinics owned &amp; operated across 50 states.</p>
+          <a href="index.html#about-jeff" class="sidebar-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Related posts -->
+        <div class="sidebar-widget" id="relatedPosts">
+          <h4>More Reviews</h4>
+          <div id="relatedPostsList"></div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="footer-logo">
+          <img src="images/logo-transparent.png" alt="The Igoe Score" />
+        </div>
+        <p>No Hype. Real Reviews. Vetting the Functional Health Space So You Don't Have To.</p>
+        <div class="footer-features">
+          <span><i class="fas fa-check-circle gold-text"></i> Real Reviews</span>
+          <span><i class="fas fa-shield-alt gold-text"></i> Expert Vetted</span>
+          <span><i class="fas fa-map-marked-alt gold-text"></i> All 50 States</span>
+        </div>
+      </div>
+      <div class="footer-col footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html#what-is-it">What Is It</a></li>
+          <li><a href="index.html#why-it-exists">Why It Exists</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#categories">Categories</a></li>
+          <li><a href="index.html#who-its-for">Who It's For</a></li>
+          <li><a href="index.html#about-jeff">About Jeff</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.jeffigoe.com" target="_blank" rel="noopener">JeffIgoe.com</a></li>
+          <li><a href="mailto:info@igoscore.com">info@igoscore.com</a></li>
+          <li><a href="index.html#get-access">Get Access</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 The Igoe Score. All rights reserved. | <a href="https://www.jeffigoe.com" target="_blank" rel="noopener">JeffIgoe.com</a></p>
+    </div>
+  </footer>
+
+  <script src="js/post.js"></script>
+</body>
+</html>
